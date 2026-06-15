@@ -1,0 +1,112 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+
+    <ProjectReference Include="..\WorldCup.Data\WorldCup.Data.csproj" />
+
+  </ItemGroup>
+
+  <PropertyGroup>
+
+    <OutputType>WinExe</OutputType>
+
+    <TargetFramework>net8.0-windows</TargetFramework>
+
+    <Nullable>enable</Nullable>
+
+    <UseWindowsForms>true</UseWindowsForms>
+
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <EnableWindowsFormsDesigner>true</EnableWindowsFormsDesigner>
+
+    <RootNamespace>WorldCup.WinForms</RootNamespace>
+
+  </PropertyGroup>
+
+  <ItemGroup>
+
+    <EmbeddedResource Update="Properties\Resources.resx">
+
+      <Generator>PublicResXFileCodeGenerator</Generator>
+
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+
+    </EmbeddedResource>
+
+    <Compile Update="Properties\Resources.Designer.cs">
+
+      <DesignTime>True</DesignTime>
+
+      <AutoGen>True</AutoGen>
+
+      <DependentUpon>Resources.resx</DependentUpon>
+
+    </Compile>
+
+    <EmbeddedResource Update="Forms\MainForm.resx">
+
+      <DependentUpon>MainForm.cs</DependentUpon>
+
+    </EmbeddedResource>
+
+    <EmbeddedResource Update="Forms\ConfirmDialog.resx">
+
+      <DependentUpon>ConfirmDialog.cs</DependentUpon>
+
+    </EmbeddedResource>
+
+    <EmbeddedResource Update="Controls\PlayerCardControl.resx">
+
+      <DependentUpon>PlayerCardControl.cs</DependentUpon>
+
+    </EmbeddedResource>
+
+    <EmbeddedResource Update="Controls\SettingsPanel.resx">
+
+      <DependentUpon>SettingsPanel.cs</DependentUpon>
+
+    </EmbeddedResource>
+
+    <Compile Update="Controls\PlayerCardControl.cs">
+
+      <SubType>UserControl</SubType>
+
+    </Compile>
+
+    <Compile Update="Controls\SettingsPanel.cs">
+
+      <SubType>UserControl</SubType>
+
+    </Compile>
+
+    <Compile Update="Forms\ConfirmDialog.cs">
+
+      <SubType>Form</SubType>
+
+    </Compile>
+
+    <Compile Update="Forms\MainForm.cs">
+
+      <SubType>Form</SubType>
+
+    </Compile>
+
+    <EmbeddedResource Update="Forms\InitialSettingsForm.resx">
+      <DependentUpon>InitialSettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Forms\SettingsForm.resx">
+      <DependentUpon>SettingsForm.cs</DependentUpon>
+    </EmbeddedResource>
+
+    <Compile Update="Forms\InitialSettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+
+    <Compile Update="Forms\SettingsForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+
+  </ItemGroup>
+
+</Project>

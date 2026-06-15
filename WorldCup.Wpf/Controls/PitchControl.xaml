@@ -1,0 +1,54 @@
+<UserControl x:Class="WorldCup.Wpf.Controls.PitchControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:WorldCup.Wpf.Converters"
+             x:Name="Root">
+    <UserControl.Resources>
+        <converters:ImagePathConverter x:Key="ImagePathConverter"/>
+        <DataTemplate x:Key="PlayerMarkerTemplate">
+            <Border Background="White" BorderBrush="#1B4D3E" BorderThickness="1" CornerRadius="3" Width="{Binding MarkerWidth}" Height="{Binding MarkerHeight}" Padding="3" ToolTip="{Binding Name}">
+                <Button Command="{Binding SelectCommand}" Background="Transparent" BorderThickness="0" Padding="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center">
+                    <StackPanel Width="{Binding ContentWidth}" VerticalAlignment="Center">
+                        <Image Source="{Binding ImagePath, Converter={StaticResource ImagePathConverter}}" Width="{Binding ImageSize}" Height="{Binding ImageSize}" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding ShirtNumber}" FontWeight="Bold" HorizontalAlignment="Center" FontSize="{Binding NameFontSize}" Margin="0,1,0,0"/>
+                        <TextBlock Text="{Binding PitchDisplayName}" TextTrimming="CharacterEllipsis" TextAlignment="Center" FontSize="{Binding NameFontSize}" Margin="0,1,0,0"/>
+                    </StackPanel>
+                </Button>
+            </Border>
+        </DataTemplate>
+    </UserControl.Resources>
+    <Border CornerRadius="8" BorderBrush="White" BorderThickness="3">
+        <Canvas x:Name="PitchCanvas" ClipToBounds="True" SizeChanged="PitchCanvas_SizeChanged">
+            <Rectangle x:Name="PitchOutline" Stroke="White" StrokeThickness="2" RadiusX="4" RadiusY="4" Fill="Transparent"/>
+            <Line x:Name="Midline" Stroke="White" StrokeThickness="2" Opacity="0.9"/>
+            <ItemsControl x:Name="HomeItems" ItemTemplate="{StaticResource PlayerMarkerTemplate}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Canvas/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemContainerStyle>
+                    <Style TargetType="ContentPresenter">
+                        <Setter Property="Canvas.Left" Value="{Binding X}"/>
+                        <Setter Property="Canvas.Top" Value="{Binding Y}"/>
+                        <Setter Property="Panel.ZIndex" Value="{Binding ZIndex}"/>
+                    </Style>
+                </ItemsControl.ItemContainerStyle>
+            </ItemsControl>
+            <ItemsControl x:Name="AwayItems" ItemTemplate="{StaticResource PlayerMarkerTemplate}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <Canvas/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemContainerStyle>
+                    <Style TargetType="ContentPresenter">
+                        <Setter Property="Canvas.Left" Value="{Binding X}"/>
+                        <Setter Property="Canvas.Top" Value="{Binding Y}"/>
+                        <Setter Property="Panel.ZIndex" Value="{Binding ZIndex}"/>
+                    </Style>
+                </ItemsControl.ItemContainerStyle>
+            </ItemsControl>
+        </Canvas>
+    </Border>
+</UserControl>

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="WorldCup.Data/WorldCup.Data.csproj" />
+  <Project Path="WorldCup.WinForms/WorldCup.WinForms.csproj" />
+  <Project Path="WorldCup.Wpf/WorldCup.Wpf.csproj" />
+</Solution>
